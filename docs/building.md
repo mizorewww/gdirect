@@ -17,7 +17,7 @@ Windows builds use the MinGW GNU toolchain. In an MSYS2 MINGW64 shell, install `
 
 ## Desktop client
 
-`desktop/` holds a Material 3 desktop client built on [gpui-kit-material](https://github.com/mizorewww/gpui-kit-material): files, transfers, endpoints and settings in one window, on the same engine and SQLite state as the command line. It is its own Cargo workspace, so the command-line build never compiles the GUI. Its dependencies, gpui-kit-material included, come from crates.io; it needs Rust 1.98+:
+`desktop/` holds a Material 3 desktop client built on [gpui-kit-material](https://github.com/mizorewww/gpui-kit-material): files, transfers, endpoints and settings in one window, on the same engine and SQLite state as the command line. It is its own Cargo workspace, so the command-line build never compiles the GUI. Its dependencies, gpui-kit-material included, come from crates.io; it needs Rust 1.100+:
 
 ```sh
 ./scripts/build-libaria2.sh
