@@ -22,7 +22,7 @@ Windows 需要使用 MinGW GNU 工具链编译，步骤如下：
 
 ## 桌面客户端
 
-`desktop/` 是基于 [gpui-kit-material](https://github.com/mizorewww/gpui-kit-material) 的 Material 3 桌面客户端：文件、传输、线路和设置都在一个窗口里，和命令行共用同一套引擎与 SQLite 数据。它是独立的 Cargo 工作区，编译命令行时不会编译图形界面。它的依赖（包括 gpui-kit-material）都来自 crates.io，需要 Rust 1.98+：
+`desktop/` 是基于 [gpui-kit-material](https://github.com/mizorewww/gpui-kit-material) 的 Material 3 桌面客户端：文件、传输、线路和设置都在一个窗口里，和命令行共用同一套引擎与 SQLite 数据。它是独立的 Cargo 工作区，编译命令行时不会编译图形界面。它的依赖（包括 gpui-kit-material）都来自 crates.io，需要 Rust 1.100+：
 
 ```sh
 ./scripts/build-libaria2.sh
