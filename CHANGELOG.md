@@ -9,6 +9,7 @@
 - Desktop client: gpui-kit-material 0.3.0, on gpui-kit 0.11.0 and gpui-material-symbols 0.3.0 (with gpui-kit-material-color 0.1.1, unchanged); the client needed no code changes.
 - Desktop client: gpui-kit-material 0.5.0, on gpui-kit 0.12.0 and gpui-material-symbols 0.4.0 (with gpui-kit-material-color 0.1.1, unchanged); building it now needs Rust 1.100+, and the client needed no code changes.
 - Desktop client: gpui-kit-material 0.5.1, a patch release with faster rendering, motion and interaction on the same gpui-kit 0.12.0 and gpui-material-symbols 0.4.0 (with gpui-kit-material-color 0.1.1, unchanged); the client needed no code changes.
+- Desktop client: gpui-kit-material 0.6.0, on gpui-kit 0.13.0 and gpui-material-symbols 0.5.0 (with gpui-kit-material-color 0.1.1, unchanged); the main window now opens asynchronously, as Kit 0.13 requires, and the client still stops if it cannot open it.
 
 ## 0.13.2
 

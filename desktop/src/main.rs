@@ -75,7 +75,9 @@ fn main() -> anyhow::Result<()> {
                 options.window_bounds = Some(bounds);
                 options.display_id = Some(display);
             }
-            gpui_kit::open_window(options, cx, move |window, cx| {
+            // Opening is asynchronous; dropping the task would cancel the
+            // window, and a client that cannot open it should still stop.
+            let opening = gpui_kit::open_window(options, cx, move |window, cx| {
                 if let Some(db) = &store {
                     let settings = settings::Settings::load(db);
                     i18n::apply(settings.language);
@@ -90,8 +92,11 @@ fn main() -> anyhow::Result<()> {
                     save_bounds(&view, db, window, cx);
                 }
                 view
+            });
+            cx.spawn(async move |_| {
+                opening.await.expect("open the window");
             })
-            .expect("open the window");
+            .detach();
         });
     Ok(())
 }
