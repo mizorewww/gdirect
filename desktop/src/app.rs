@@ -1769,10 +1769,12 @@ impl Render for Gdirect {
                                             });
                                         }),
                                 );
-                                // An open dialog draws deferred, over the page;
-                                // the snackbar then draws after it, on top.
+                                // An open dialog draws deferred, over the page
+                                // (each dialog layer a thousand above the last
+                                // since GPUI Base 1.1); the snackbar then draws
+                                // after it, on top, in Material's snackbar layer.
                                 if over_dialog {
-                                    d.child(deferred(snackbar).with_priority(100))
+                                    d.child(deferred(snackbar).with_priority(SNACKBAR_PRIORITY))
                                 } else {
                                     d.child(snackbar)
                                 }
